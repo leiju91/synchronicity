@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toutes les Cartes - Générateur de Synchronicité</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/filters.css">
+</head>
+
+<body class="bg-gray-900 text-gray-200 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="flex justify-between items-center mb-8">
+            <h1 class="text-4xl font-bold text-center text-shadow-lg font-cinzel">
+                Toutes les Cartes
+            </h1>
+            <a href="index.html" class="btn-base btn-secondary">
+                ← Retour
+            </a>
+        </div>
+
+        <!-- Filtres et recherche -->
+        <div class="filters-container">
+            <!-- Filtres par type -->
+            <div class="flex flex-wrap gap-4">
+                <button id="filterAll" class="btn-base filter-btn filter-all">
+                    Toutes
+                </button>
+                <button id="filterAnimals" class="btn-base filter-btn filter-animals">
+                    🐾 Animaux
+                </button>
+                <button id="filterArchetypes" class="btn-base filter-btn filter-archetypes">
+                    🔮 Archétypes
+                </button>
+            </div>
+
+            <!-- Barre de recherche -->
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Rechercher une carte..." class="search-input">
+            </div>
+        </div>
+
+        <!-- Grille des cartes -->
+        <div id="cardsGrid" class="cards-grid">
+            <!-- Les cartes seront chargées ici -->
+        </div>
+
+        <!-- Message si aucune carte -->
+        <div id="noCards" class="no-cards-message hidden">
+            <p>Aucune carte trouvée.</p>
+        </div>
+    </div>
+
+    <!-- Modal de zoom -->
+    <div id="zoomModal" class="modal-overlay">
+        <div class="zoom-card" id="zoomCard">
+            <button class="modal-close" id="closeZoom">×</button>
+            <div class="zoom-card-inner" id="zoomCardInner">
+                <!-- Le contenu sera généré dynamiquement -->
+            </div>
+            <button class="modal-action" id="flipZoomBtn">Retourner la carte</button>
+        </div>
+    </div>
+
+    <script src="all-cards.js"></script>
+</body>
+
+</html>

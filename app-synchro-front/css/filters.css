@@ -1,0 +1,85 @@
+/* ===== FILTER STYLES ===== */
+/* Styles pour les filtres et la recherche */
+
+/* Boutons de filtre */
+.filter-btn {
+	border: 2px solid transparent;
+}
+
+.filter-btn:hover {
+	transform: translateY(-2px);
+	box-shadow: var(--shadow-light);
+}
+
+.filter-all {
+	background-color: var(--primary-dark);
+	color: var(--primary-light);
+}
+
+.filter-all:hover {
+	background-color: var(--secondary-dark);
+}
+
+.filter-animals {
+	background-color: var(--primary-light);
+	color: var(--primary-dark);
+}
+
+.filter-animals:hover {
+	background-color: var(--secondary-light);
+}
+
+.filter-archetypes {
+	background-color: var(--secondary-light);
+	color: var(--primary-dark);
+}
+
+.filter-archetypes:hover {
+	background-color: #c19a6b;
+}
+
+/* Indicateur de filtre actif */
+.filter-btn.active {
+	box-shadow: 0 0 0 2px white;
+}
+
+/* Barre de recherche */
+.search-input {
+	width: 100%;
+	padding: 0.75rem;
+	border-radius: 0.5rem;
+	border: 1px solid #4b5563;
+	background-color: #1f2937;
+	color: white;
+	transition: all 0.3s ease;
+}
+
+.search-input:focus {
+	outline: none;
+	border-color: var(--accent-yellow);
+	box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.2);
+}
+
+.search-input::placeholder {
+	color: #9ca3af;
+}
+
+/* Conteneur des filtres */
+.filters-container {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+	margin-bottom: 2rem;
+}
+
+.search-container {
+	max-width: 28rem;
+}
+
+/* Message "Aucune carte" */
+.no-cards-message {
+	text-align: center;
+	padding: 3rem 0;
+	color: #9ca3af;
+	font-size: 1.125rem;
+}

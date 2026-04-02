@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Résultats - Générateur de Synchronicité</title>
+    <!-- Inclure Tailwind CSS depuis un CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@400;600;700&display=swap"
+        rel="stylesheet" />
+    <script defer src="results.js"></script>
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+        }
+
+        h1 {
+            font-family: "Cinzel", serif;
+        }
+
+        .status-active {
+            background: linear-gradient(135deg, #f1dbc3, #d4af8c);
+            color: #262e42;
+            border: 2px solid #f1dbc3;
+        }
+
+        .status-completed {
+            background: linear-gradient(135deg, #e5e7eb, #9ca3af);
+            color: #262e42;
+            border: 2px solid #9ca3af;
+        }
+
+        .card-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-900 text-gray-200 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <div class="flex justify-between items-center mb-8">
+            <h1 class="text-4xl font-bold text-center text-shadow-lg" style="font-family: 'Cinzel', serif;">
+                Résultats des Synchronicités
+            </h1>
+            <a href="index.html" class="py-2 px-4 rounded-lg transition-opacity duration-500"
+                style="background-color: #f1dbc3; color: #262e42">
+                ← Retour
+            </a>
+        </div>
+
+        <!-- Statistiques -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="bg-gray-800 p-6 rounded-lg text-center card-shadow" style="border: 2px solid #f1dbc3;">
+                <h3 class="text-3xl font-bold" style="color: #f1dbc3;" id="totalCount">0</h3>
+                <p class="text-gray-300 text-lg">Total des tirages</p>
+            </div>
+            <div class="bg-gray-800 p-6 rounded-lg text-center card-shadow" style="border: 2px solid #d4af8c;">
+                <h3 class="text-3xl font-bold" style="color: #d4af8c;" id="activeCount">0</h3>
+                <p class="text-gray-300 text-lg">En cours</p>
+            </div>
+            <div class="bg-gray-800 p-6 rounded-lg text-center card-shadow" style="border: 2px solid #9ca3af;">
+                <h3 class="text-3xl font-bold" style="color: #9ca3af;" id="completedCount">0</h3>
+                <p class="text-gray-300 text-lg">Terminées</p>
+            </div>
+        </div>
+
+        <!-- Filtres -->
+        <div class="mb-8 flex flex-wrap gap-4">
+            <button id="filterAll" class="px-6 py-3 rounded-lg font-medium transition-colors"
+                style="background-color: #262e42; color: #f1dbc3;">
+                📊 Tous
+            </button>
+            <button id="filterActive" class="px-6 py-3 rounded-lg font-medium transition-colors"
+                style="background-color: #d4af8c; color: #262e42;">
+                ⏳ En cours
+            </button>
+            <button id="filterCompleted" class="px-6 py-3 rounded-lg font-medium transition-colors"
+                style="background-color: #9ca3af; color: #262e42;">
+                ✅ Terminées
+            </button>
+        </div>
+
+        <!-- Liste des résultats -->
+        <div id="resultsList" class="space-y-4">
+            <!-- Les résultats seront ajoutés ici par JavaScript -->
+        </div>
+
+        <!-- Message si aucun résultat -->
+        <div id="noResults" class="text-center py-12 hidden">
+            <p class="text-gray-400 text-lg">Aucun tirage enregistré pour le moment.</p>
+            <a href="index.html" class="inline-block mt-4 py-2 px-4 rounded-lg transition-opacity duration-500"
+                style="background-color: #f1dbc3; color: #262e42">
+                Faire un premier tirage
+            </a>
+        </div>
+    </div>
+
+
+    <!-- Modal pour les notes -->
+    <div id="notesModal" class="hidden fixed inset-0 flex items-center justify-center bg-gray-800 bg-opacity-75">
+        <div class="bg-white p-6 rounded-lg shadow-lg max-w-lg" style="color: #262e42">
+            <h3 class="text-xl font-bold mb-4">Notes de la synchronicité</h3>
+            <textarea id="notesInput" rows="4" class="w-full p-3 border border-gray-300 rounded-lg mb-4"
+                placeholder="Ajoutez vos notes, observations, signes perçus..."></textarea>
+            <div class="flex gap-3">
+                <button id="saveNotes" class="px-4 py-2 rounded-lg font-medium transition-colors"
+                    style="background-color: #f1dbc3; color: #262e42">
+                    Sauvegarder
+                </button>
+                <button id="cancelNotes"
+                    class="px-4 py-2 rounded-lg font-medium transition-colors bg-gray-500 hover:bg-gray-600 text-white">
+                    Annuler
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de confirmation de suppression -->
+    <div id="deleteModal" class="hidden fixed inset-0 flex items-center justify-center bg-gray-800 bg-opacity-75">
+        <div class="bg-white p-6 rounded-lg shadow-lg max-w-md" style="color: #262e42">
+            <h3 class="text-xl font-bold mb-4">Confirmer la suppression</h3>
+            <p class="mb-4">Êtes-vous sûr de vouloir supprimer cette synchronicité ?</p>
+            <div class="flex gap-3">
+                <button id="confirmDelete"
+                    class="px-4 py-2 rounded-lg font-medium transition-colors bg-red-500 hover:bg-red-600 text-white">
+                    Supprimer
+                </button>
+                <button id="cancelDelete"
+                    class="px-4 py-2 rounded-lg font-medium transition-colors bg-gray-500 hover:bg-gray-600 text-white">
+                    Annuler
+                </button>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

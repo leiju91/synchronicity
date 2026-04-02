@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Générateur de Synchronicité</title>
+	<!-- Inclure Tailwind CSS depuis un CDN -->
+	<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+	<link
+		href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@400;600;700&display=swap"
+		rel="stylesheet" />
+	<link rel="stylesheet" href="css/base.css">
+	<link rel="stylesheet" href="css/index.css">
+	<script defer src="script.js"></script>
+</head>
+
+<body class="bg-gray-900 text-gray-200 min-h-screen">
+	<div class="container mx-auto px-4 py-8 flex flex-col items-center justify-center min-h-screen">
+		<h1 class="text-5xl font-bold mb-10 text-center text-shadow-lg">
+			Générateur de Synchronicité
+		</h1>
+
+
+		<div class="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full max-w-4xl">
+			<div class="text-center">
+				<h2 class="text-4xl font-semibold mb-4">Animals</h2>
+				<div id="backgroundContainerAnimals"
+					class="bg-gray-800 p-6 rounded-lg shadow-lg transition-transform transform hover:scale-105 flex flex-col flex-nowrap content-around justify-evenly"
+					style="
+						background-image: url('./img/artboard1.png');
+						background-size: cover;
+						background-position: center;
+						height: 600px;
+					">
+					<h3 id="animalTitle" class="text-3xl mb-2"></h3>
+					<img id="animalImg" src="https://via.placeholder.com/200" alt="Description de l'image"
+						class="mb-2 mx-auto rounded-lg shadow-md"
+						style="width: 200px; height: 200px; object-fit: cover;" />
+					<p id="animalDescription" class="mb-4 text-md"></p>
+				</div>
+				<button id="animalButton" class="mt-6 py-2 px-4 rounded-lg transition-opacity duration-500 opacity-100"
+					style="background-color: #f1dbc3; color: #262e42"></button>
+			</div>
+			<div class="text-center">
+				<h2 class="text-4xl font-semibold mb-4">Archétypes</h2>
+				<div id="backgroundContainerArchetypes"
+					class="bg-gray-800 p-6 rounded-lg shadow-lg transition-transform transform hover:scale-105 flex flex-col flex-nowrap content-around justify-evenly"
+					style="
+						background-image: url('./img/artboard2.png');
+						background-size: cover;
+						background-position: center;
+						height: 600px;
+					">
+					<h3 id="archetypeTitle" class="text-3xl mb-2"></h3>
+					<img id="archetypeImg" src="https://via.placeholder.com/200" alt="Description de l'image"
+						class="mb-2 mx-auto rounded-lg shadow-md"
+						style="width: 200px; height: 200px; object-fit: cover;" />
+					<p id="archetypeDescription" class="mb-4 text-md"></p>
+				</div>
+				<button id="archetypeButton"
+					class="mt-6 text-white py-2 px-4 rounded-lg transition-opacity duration-500 opacity-100"
+					style="background-color: #262e42"></button>
+			</div>
+		</div>
+	</div>
+
+	<!-- Loader -->
+	<div id="loader" class="hidden fixed inset-0 flex items-center justify-center bg-gray-800 bg-opacity-75 z-50">
+		<div class="text-center">
+			<div class="inline-block animate-spin rounded-full h-16 w-16 border-b-2 border-yellow-400 mb-4"></div>
+			<p class="text-xl font-semibold" style="color: #f1dbc3;">Préparation de votre synchronicité...</p>
+			<p class="text-sm mt-2" style="color: #d4af8c;">Les énergies se concentrent</p>
+		</div>
+	</div>
+
+	<!-- Bouton flottant -->
+	<a href="results.html"
+		class="fixed bottom-6 right-6 px-4 py-3 rounded-lg font-medium transition-all duration-300 hover:scale-110 shadow-lg z-50"
+		style="background-color: #f1dbc3; color: #262e42; border: 2px solid #d4af8c;">
+		Mes Synchronicités
+	</a>
+
+	<!-- Le modal -->
+	<div id="modal"
+		class="hidden fixed inset-0 flex items-center justify-center bg-gray-800 bg-opacity-75 transition-opacity duration-300">
+		<div class="bg-white p-6 rounded-lg shadow-lg max-w-2xl w-full mx-4 transform transition-all duration-300 scale-95 opacity-0"
+			style="color: #262e42" id="modalContent">
+			<h2 id="modalTitle" class="text-lg font-bold mb-3"></h2>
+			<p id="modalDescription"></p>
+			<div id="modalButtons" class="flex flex-col sm:flex-row gap-4 mt-6">
+				<button id="resetButton" class="py-2 px-4 rounded-lg transition-opacity duration-500 opacity-100"
+					style="background-color: #f1dbc3; color: #262e42">
+					Recommencer
+				</button>
+				<button id="resultsButton" class="py-2 px-4 rounded-lg transition-opacity duration-500 opacity-100"
+					style="background-color: #262e42; color: #f1dbc3">
+					Voir les résultats
+				</button>
+			</div>
+		</div>
+	</div>
+</body>
+
+</html>
